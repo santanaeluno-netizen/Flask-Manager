@@ -205,3 +205,19 @@ def test_actual_profile_cards_and_shortcuts(app,tmp_path,profile,slots,width):
         win.shutdown()
         win.close()
         app.processEvents()
+
+
+def test_resizing_after_wide_windows_button_metrics(app, window):
+    from PySide6.QtWidgets import QPushButton
+    buttons = window.brand.findChildren(QPushButton)
+    for action in buttons:
+        action.setMinimumWidth(143)
+    app.processEvents()
+    for width in (720, 900, 720):
+        window.resize(width,660)
+        app.processEvents()
+        assert window.centralWidget().horizontalScrollBar().maximum() == 0
+        QTest.qWait(35)
+        assert window.centralWidget().horizontalScrollBar().maximum() == 0
+        assert all(window.brand.rect().contains(action.geometry()) for action in buttons)
+        assert all(not a.geometry().intersects(b.geometry()) for a,b in zip(buttons, buttons[1:]))

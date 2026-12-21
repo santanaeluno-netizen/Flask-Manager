@@ -120,6 +120,10 @@ class Brand(QWidget):
             for widget in actions:
                 buttons.addWidget(widget)
             row.addLayout(buttons)
+            # Keep the minimum independent of the current arrangement. Qt
+            # otherwise caches the wide row for several resize events.
+            self.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Fixed)
+            self.setMinimumWidth(51 + max(buttons.minimumSize().width(), info.minimumSize().width()))
 
     def stack_actions(self, stacked):
         line = QHBoxLayout.Direction
