@@ -123,8 +123,15 @@ def fixture(extra=None):
                     **{'_internal/ocr/'+k:v for k,v in ocr.items()}}.items():
             z.writestr('FlaskManager/'+n,b)
         if extra:
-            z.writestr(extra,b'bad')
-    return f.getvalue()
+            # On Windows writestr normalizes backslashes to '/'. Keep a raw
+            # invalid path in both ZIP headers on every test platform.
+            z.writestr(extra.replace('\\', '~') if isinstance(extra, str) else extra,b'bad')
+    data = f.getvalue()
+    if isinstance(extra, str) and '\\' in extra:
+        data = data.replace(extra.replace('\\', '~').encode(), extra.encode())
+        with ZipFile(BytesIO(data)) as z:
+            assert z.infolist()[-1].orig_filename == extra
+    return data
 
 
 @pytest.mark.parametrize('bad', ['../escape','FlaskManager/../outside','FlaskManager/_internal/../escape',

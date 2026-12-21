@@ -114,12 +114,21 @@ class Brand(QWidget):
         attribution.addStretch()
         info.addLayout(attribution)
         row.addLayout(info, 1)
-        for widget in actions:
-            row.addWidget(widget)
+        if actions:
+            buttons = QHBoxLayout()
+            buttons.setSpacing(7)
+            for widget in actions:
+                buttons.addWidget(widget)
+            row.addLayout(buttons)
+
+    def stack_actions(self, stacked):
+        line = QHBoxLayout.Direction
+        self.layout().setDirection(line.TopToBottom if stacked else line.LeftToRight)
 
     def paintEvent(self, event):
         with QPainter(self) as p:
-            self.mark.render(p, QRectF(0, (self.height()-45)/2, 45, 45))
+            top = 4 if self.layout().direction() == QHBoxLayout.Direction.TopToBottom else (self.height()-45)/2
+            self.mark.render(p, QRectF(0, top, 45, 45))
 
 
 @lru_cache(maxsize=4)

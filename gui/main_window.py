@@ -94,7 +94,8 @@ class MainWindow(QMainWindow):
             self.simulator_button = QPushButton("Simulador")
             self.simulator_button.clicked.connect(self.open_simulator)
             actions.append(self.simulator_button)
-        layout.addWidget(Brand("Flask Manager", version, actions))
+        self.brand = Brand("Flask Manager", version, actions)
+        layout.addWidget(self.brand)
 
         frame, status = panel(QHBoxLayout, 17,12,17,12, look='forge')
         frame.setMinimumHeight(98)
@@ -197,6 +198,12 @@ class MainWindow(QMainWindow):
         self.timer = QTimer(self)
         self.timer.timeout.connect(self.refresh)
         self.timer.start(30 if simulate else 90)
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        if hasattr(self, "brand"):
+            # Decide from the window, not the scroll area's constrained content.
+            self.brand.stack_actions(event.size().width() < (790 if self.simulate else 880))
 
     def setup_simulator(self, layout):
         frame, controls = panel(QGridLayout)
