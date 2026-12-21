@@ -1,0 +1,41 @@
+{
+  "instaladores_de_ensayo": [
+    {
+      "version": "1.1.1",
+      "salida": 0,
+      "ejecutable": "EE14571338F9235F16AB81C26CC0D427BBCC5BBA0A6F5962CEA29AEADC40A5C0"
+    },
+    {
+      "version": "1.2.0",
+      "salida": 0,
+      "ejecutable": "3D1D148377BDA0A7089989DD91EA475115BD91337C20E7A312F1572E9DE03108"
+    }
+  ],
+  "contador_archivos_comunes_verificados": 426,
+  "prueba_del_instalador_publicable": {
+    "salida": 2,
+    "version_registrada": "1.1.1",
+    "destino_creado": false
+  },
+  "ranuras_del_grupo_A": [
+    3,
+    4,
+    3
+  ],
+  "intervalos_configurados_s": [
+    1.75,
+    2.5
+  ],
+  "intervalos_observados_s": [
+    1.7767,
+    2.503395
+  ],
+  "reapertura": "INACTIVO, Grupo A, Grupo A e Independiente",
+  "cierre": {
+    "reinstalacion": "1.2.0",
+    "estado_tras_desinstalar": "Sin registro, ejecutables ni accesos de ensayo",
+    "preferencias_reales_intactas": true,
+    "ajustes_simulador_conservados": true,
+    "version_instalada_del_usuario": "1.1.1"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "segundos": 600.05,
+  "cpu_proceso_segundos": 11.359,
+  "estados_por_sondeo": {
+    "INACTIVO": 1,
+    "SUSPENDIDO POR PÉRDIDA DE FOCO": 1731,
+    "MONITORIZANDO": 2832,
+    "SUSPENDIDO POR CONFIGURACIÓN": 1416
+  },
+  "hilo_finalizado": true,
+  "metodo": "auto",
+  "total_muestras": 671,
+  "ambos_validos": 671,
+  "con_OCR_en_ambos": 597,
+  "ram_muestreos": 40,
+  "ram_mediana_MiB": 47.085,
+  "ram_maxima_MiB": 50.13,
+  "gpu_muestreos": 12,
+  "gpu_muestreos_con_instancia": 0,
+  "vida_rango_pct": [
+    100.0,
+    100.0
+  ],
+  "mana_rango_pct": [
+    100.0,
+    100.0
+  ]
+}

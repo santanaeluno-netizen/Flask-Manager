@@ -1,0 +1,54 @@
+{
+  "ventana_con_foco": true,
+  "envio_a_ventana_propia": true,
+  "recepcion_1": true,
+  "segunda_recepcion": true,
+  "registro_recepcion": "22:13:54.214047 · #1 · 1 · primera recepción\n22:13:54.232086 · #2 · 1 · intervalo 17.8 ms",
+  "rechazo_fuera_de_foco": true,
+  "monitores": [
+    {
+      "nombre": "XG27ACS",
+      "dpi": 96.0,
+      "visible": true,
+      "geometria": {
+        "foco": true,
+        "area": "Rect(x=30, y=61, w=800, h=550)",
+        "oculta": false,
+        "superpuestas": [
+          [
+            "Qt6120QWindowToolSaveBits",
+            "Rect(x=705, y=87, w=104, h=27)",
+            "0x80800a8"
+          ]
+        ]
+      },
+      "en_el_monitor": true
+    },
+    {
+      "nombre": "SE2717H/HX",
+      "dpi": 96.0,
+      "visible": true,
+      "geometria": {
+        "foco": true,
+        "area": "Rect(x=-1050, y=-312, w=800, h=550)",
+        "oculta": false,
+        "superpuestas": [
+          [
+            "Qt6120QWindowToolSaveBits",
+            "Rect(x=-375, y=-286, w=104, h=27)",
+            "0x80800a8"
+          ]
+        ]
+      },
+      "en_el_monitor": true
+    }
+  ],
+  "pie_visible": true,
+  "afinidad_panel_Windows": {
+    "True": 0,
+    "False": 17
+  },
+  "minimizar_a_bandeja": true,
+  "restaurar": true,
+  "temporizadores_detenidos": true
+}

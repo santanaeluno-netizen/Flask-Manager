@@ -1,0 +1,75 @@
+{
+  "slots": [
+    {
+      "key": "1",
+      "kind": "life",
+      "enabled": true,
+      "threshold": 55,
+      "interval": 1.0
+    },
+    {
+      "key": "2",
+      "kind": "mana",
+      "enabled": true,
+      "threshold": 35,
+      "interval": 1.0
+    },
+    {
+      "key": "3",
+      "kind": "utility",
+      "enabled": true,
+      "threshold": 55,
+      "interval": 10
+    },
+    {
+      "key": "4",
+      "kind": "utility",
+      "enabled": true,
+      "threshold": 55,
+      "interval": 6
+    },
+    {
+      "key": "5",
+      "kind": "utility",
+      "enabled": true,
+      "threshold": 55,
+      "interval": 8
+    }
+  ],
+  "life": {
+    "method": "auto",
+    "maximum": null,
+    "text_region": null,
+    "orb_region": null,
+    "empty": 0.0,
+    "full": 1.0
+  },
+  "mana": {
+    "method": "auto",
+    "maximum": null,
+    "text_region": null,
+    "orb_region": null,
+    "empty": 0.0,
+    "full": 1.0
+  },
+  "hotkey": "F8",
+  "profile": "poe1",
+  "panel_key": "F9",
+  "desktop": {
+    "minimize_to_tray": true,
+    "close_to_tray": true,
+    "overlay_visible": true,
+    "include_in_captures": false,
+    "indicator": true,
+    "text": true,
+    "x": 0.97,
+    "y": 0.05,
+    "size": 9,
+    "scale": 1.0,
+    "opacity": 0.88,
+    "panel_x": 0.5,
+    "panel_y": 0.25,
+    "panel_width": 740,
+    "panel_height": 680
+  }
+}

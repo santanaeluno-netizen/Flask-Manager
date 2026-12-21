@@ -1,0 +1,14 @@
+Wine 11.0 en Linux x86_64 · CPython 3.12.10 para Windows.
+Las pruebas GUI de Pytest y el diagnóstico se ejecutaron con Qt offscreen.
+
+........................................................................ [ 85%]
+............                                                             [100%]
+84 passed in 11.31s
+
+Instalación silenciosa de NSIS: PE instalado, sin marcador portátil.
+Diagnóstico desde la instalación: OCR privado 25 %, PATH básico.
+Reinstalación: preferencias y archivo local conservados.
+Desinstalación silenciosa: aplicación eliminada, datos ajenos conservados.
+
+Diagnóstico correcto desde la portátil extraída con ruta Unicode.
+El simulador empaquetado permaneció abierto durante 3 segundos en Qt offscreen.

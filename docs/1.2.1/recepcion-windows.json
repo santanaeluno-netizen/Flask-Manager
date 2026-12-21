@@ -1,0 +1,24 @@
+{
+  "receptor": "KeyboardProbe",
+  "destino_del_proceso": true,
+  "grupo": "A",
+  "intervalos_s": [
+    0.4,
+    0.65
+  ],
+  "mensajes": [
+    "20:39:43.141942 · #1 · 3 · primera recepción",
+    "20:39:43.541987 · #2 · 4 · intervalo 399.9 ms",
+    "20:39:44.197511 · #3 · 3 · intervalo 655.5 ms",
+    "20:39:45.428738 · #4 · 4 · intervalo 1231.2 ms"
+  ],
+  "orden": [
+    "3",
+    "4",
+    "3",
+    "4"
+  ],
+  "suspendido_sin_envios": true,
+  "reanudacion_sin_rafaga": true,
+  "desactivado_sin_envios": true
+}

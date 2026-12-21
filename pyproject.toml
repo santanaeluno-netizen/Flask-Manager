@@ -1,0 +1,33 @@
+[project]
+name = "flask-manager-poe"
+dynamic = ["version"]
+description = "Gestor local de ranuras para Path of Exile 1 y 2"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "PySide6-Essentials==6.12.0",
+    "Pillow==13.0.0",
+    "mss==10.2.0",
+    "numpy==2.3.5",
+    "opencv-python-headless==4.13.0.92",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["app"]
+
+[tool.setuptools.packages.find]
+include = ["config", "core", "games", "gui", "gui.exile_forge", "simulator", "vision"]
+
+[tool.setuptools.package-data]
+"gui.exile_forge" = ["*.qss", "art/*"]
+config = ["profiles/*.json"]
+
+[tool.setuptools.dynamic]
+version = {attr = "config.version.VERSION"}

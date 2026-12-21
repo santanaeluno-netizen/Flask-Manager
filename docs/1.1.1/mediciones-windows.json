@@ -1,0 +1,102 @@
+{
+  "inactivo": {
+    "estados": {
+      "INACTIVO": 757
+    },
+    "segundos": 8.0,
+    "cpu_porcentaje_un_nucleo": 2.93,
+    "ram_MiB": {
+      "n": 8,
+      "min": 75.57,
+      "mediana": 91.89,
+      "p95": 91.89,
+      "max": 91.89
+    },
+    "latencia_hasta_panel_ms": {
+      "n": 0
+    },
+    "procesamiento_ms": {
+      "n": 0
+    }
+  },
+  "esfera": {
+    "estados": {
+      "INACTIVO": 2,
+      "SUSPENDIDO POR PÉRDIDA DE FOCO": 9,
+      "MONITORIZANDO": 3290
+    },
+    "segundos": 35.0,
+    "cpu_porcentaje_un_nucleo": 3.53,
+    "ram_MiB": {
+      "n": 35,
+      "min": 91.9,
+      "mediana": 103.32,
+      "p95": 103.43,
+      "max": 103.43
+    },
+    "latencia_hasta_panel_ms": {
+      "n": 83,
+      "min": 46.0,
+      "mediana": 94.0,
+      "p95": 141.0,
+      "max": 156.0
+    },
+    "procesamiento_ms": {
+      "n": 83,
+      "min": 0.0,
+      "mediana": 16.0,
+      "p95": 31.0,
+      "max": 110.0
+    }
+  },
+  "ocr": {
+    "estados": {
+      "MONITORIZANDO": 3297
+    },
+    "segundos": 35.0,
+    "cpu_porcentaje_un_nucleo": 5.8,
+    "ram_MiB": {
+      "n": 35,
+      "min": 103.3,
+      "mediana": 103.71,
+      "p95": 103.76,
+      "max": 103.77
+    },
+    "latencia_hasta_panel_ms": {
+      "n": 84,
+      "min": 281.0,
+      "mediana": 351.5,
+      "p95": 406.0,
+      "max": 421.0
+    },
+    "procesamiento_ms": {
+      "n": 84,
+      "min": 16.0,
+      "mediana": 281.0,
+      "p95": 312.0,
+      "max": 328.0
+    }
+  },
+  "captura_region_ms": {
+    "n": 30,
+    "min": 3.45,
+    "mediana": 5.699,
+    "p95": 7.708,
+    "max": 9.316
+  },
+  "ocr_privado_imagen_ms": {
+    "n": 20,
+    "min": 129.4,
+    "mediana": 136.562,
+    "p95": 144.961,
+    "max": 145.641
+  },
+  "esfera_sintetica_ms": {
+    "n": 300,
+    "min": 0.111,
+    "mediana": 0.182,
+    "p95": 0.233,
+    "max": 0.344
+  },
+  "hilo_finalizado": true
+}

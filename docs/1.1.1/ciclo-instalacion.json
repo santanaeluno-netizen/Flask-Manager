@@ -1,0 +1,14 @@
+{
+  "versiones": [
+    "1.1.0",
+    "1.1.1",
+    "1.1.1"
+  ],
+  "setup_sha256": "AEC1579101468C078C89D7BD171C6409100B5E636C6278B37F69F36CCE928D1F",
+  "portatil_ejecutable_sha256": "EE14571338F9235F16AB81C26CC0D427BBCC5BBA0A6F5962CEA29AEADC40A5C0",
+  "desinstalador": 0,
+  "preferencias_intactas": true,
+  "registro_retirado": true,
+  "accesos_retirados": true,
+  "ejecutable_retirado": true
+}

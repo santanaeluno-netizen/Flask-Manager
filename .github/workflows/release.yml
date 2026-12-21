@@ -1,0 +1,85 @@
+name: Flask Manager · pruebas y publicación
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    outputs:
+      version: ${{ steps.package.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - name: Instalar dependencias fijadas y verificar el OCR
+        run: |
+          python -m pip install -r requirements-dev.txt
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python tools/prepare_ocr.py
+      - name: Probar y compilar la edición portátil de Windows x64
+        id: package
+        env:
+          QT_QPA_PLATFORM: offscreen
+          PYTHONUTF8: '1'
+        run: |
+          python tools/release.py --sin-instalador
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $ver = python -c 'from config.version import VERSION; print(VERSION)'
+          if ($ver -notmatch '^\d+\.\d+\.\d+$') { throw 'Versión inválida' }
+          "version=$ver" >> $env:GITHUB_OUTPUT
+      - name: Verificar la sustitución y el reinicio con el ejecutable real
+        run: python tools/check_upgrade.py
+      - uses: actions/upload-artifact@v7
+        with:
+          name: windows-x64
+          path: release/${{ steps.package.outputs.version }}/FlaskManager-*-Portable.zip
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 5
+
+  publicar:
+    if: github.repository == 'santanaeluno-netizen/Flask-Manager' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: windows
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    concurrency:
+      group: flask-manager-stable
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: windows-x64
+      - name: Publicar solo si es una nueva versión del último commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.windows.outputs.version }}
+        run: |
+          set -euo pipefail
+          [[ "$VERSION" =~ ^(0|[1-9][0-9]{0,5})\.(0|[1-9][0-9]{0,5})\.(0|[1-9][0-9]{0,5})$ ]]
+          tag="v$VERSION"
+          asset="FlaskManager-$VERSION-Portable.zip"
+          test -s "$asset"
+          unzip -tq "$asset"
+          test "$(unzip -p "$asset" FlaskManager/version.txt | tr -d '\r\n')" = "$VERSION"
+          sha256sum "$asset" > SHA256SUMS.txt
+          latest="$(gh release list -R "$GITHUB_REPOSITORY" --exclude-drafts --exclude-pre-releases --limit 100 --json tagName --jq '.[].tagName' | sort -V | tail -1)"
+          if [[ "$latest" == "$tag" ]]; then echo 'Ya publicada.'; exit 0; fi
+          if [[ -n "$latest" && "$(printf '%s\n%s\n' "$latest" "$tag" | sort -V | tail -1)" != "$tag" ]]; then exit 1; fi
+          head="$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)"
+          if [[ "$head" != "$GITHUB_SHA" ]]; then echo 'Commit sustituido.'; exit 0; fi
+          gh release create "$tag" "$asset" SHA256SUMS.txt -R "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" --latest --title "Flask Manager $VERSION · by Exile Forge" \
+            --notes "Desarrollador Santana. Para Windows x64, descarga **$asset**, extrae toda la carpeta y abre **FlaskManager.exe**. El código fuente se ofrece por separado. El botón Actualizar conserva tus perfiles y calibraciones. El programa arranca inactivo y no tiene firma digital. Lee las advertencias sobre automatización en el README antes de usarlo."
